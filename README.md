@@ -246,11 +246,11 @@ Have improvements? Found a bug? Want to add features?
 
 ---
 
-## 🎓 References
+## 🎓 Learning Resources
 
-- [LLM Fine-tuning Guide](https://huggingface.co/docs/transformers/training)
-- [Tremor Analysis in Neurology](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6927389/)
-- [Smartphone Sensors for Health](https://ieeexplore.ieee.org/document/8695649/)
+- **Transformers Library Documentation** - For model fine-tuning details
+- **Medical journals** - Search for "tremor analysis" and "accelerometer biometrics"
+- **Smartphone sensor calibration** - Research your phone's magnetometer specifications
 
 ---
 
