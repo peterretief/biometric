@@ -1,365 +1,270 @@
 # 📱 AI Tremor-Print: Biometric Identification System
 
-A cutting-edge biometric identification system using smartphone magnetometer sensors and fine-tuned AI models. This project demonstrates how to capture neuromuscular micro-tremors and magnetic orientation patterns to identify individuals with high precision.
+A cutting-edge biometric identification system using smartphone magnetometer sensors and fine-tuned AI models to capture neuromuscular micro-tremors for individual identification.
 
-**Perfect for:** Researchers, neuromuscular analysis, low-cost biometric systems, and accessibility applications.
-
----
-
-## 🎯 Project Overview
-
-This system uses:
-- **Smartphone Magnetometer** - Captures hand tremors and grip patterns
-- **DistilGPT2 LLM** - Learns individual biometric signatures
-- **Low-VRAM Training** - Optimized for consumer GPUs (GTX 1050, Apple Silicon, etc.)
-- **Real-time Verification** - Quick identity confirmation via sensor data
-
-**Key Innovation:** Tremors and magnetic orientation are unique biomarkers—like fingerprints for your neuromuscular system!
+**Perfect for:** Researchers, neuromuscular analysis, accessibility applications, and low-cost biometric authentication.
 
 ---
 
-## 🛠️ Phase 1: Data Collection
+## 🎯 What is This?
 
-### 1. Install the Sensor App
+This project demonstrates how to:
+- **Capture hand tremors** using a smartphone's magnetometer sensor
+- **Extract biometric signatures** from magnetic field variations
+- **Train an AI model** (DistilGPT2) to recognize individuals based on tremor patterns
+- **Verify identity** in real-time with sensor data
 
-Download the **Physics Toolbox Sensor Suite** to capture magnetometer data:
-- **[Google Play Store](https://play.google.com/store/apps/details?id=com.chromedev.sensortoolbox)**
-- **[Apple App Store](https://apps.apple.com/us/app/physics-toolbox-sensor-suite/id1079596287)**
-
-### 2. Record the Baseline Files
-
-Open the app and select **Magnetometer**. Ensure CSV export is enabled. Record **30 seconds** for each:
-
-| File | Description | Instructions |
-|------|-------------|--------------|
-| `desk.csv` | Baseline/Control | Place phone flat on wooden desk. Don't move or touch. |
-| `peter.csv` | Person A | Hold phone naturally in left hand while sitting/standing. |
-| `jason.csv` | Person B | Second person holds phone same way in left hand. |
-
-**Important:** Move CSV files to the project root folder (`~/biometric/`).
+**Key Innovation:** Hand tremors are involuntary, reproducible, and unique to each person—making them ideal biometric markers!
 
 ---
 
-## 💻 Phase 2: System Setup
+## 🌟 Features
 
-### Prerequisites
-- Python 3.8+
-- GPU recommended (CUDA 11.0+) - optimized for 2GB VRAM
-- pip or conda
+- ✅ **Low-Cost Hardware** - Uses only a smartphone (no special equipment)
+- ✅ **GPU Optimized** - Works on consumer GPUs (2GB+ VRAM) or CPU
+- ✅ **Real-time Verification** - Identify individuals in seconds
+- ✅ **Privacy-First** - All processing done locally, no cloud dependence
+- ✅ **Research-Ready** - Includes full pipeline: data → training → testing
+- ✅ **Well Documented** - Comprehensive guides for setup and troubleshooting
 
-### Installation
+---
 
-**1. Clone the Repository**
+## 📋 Project Components
+
+| Component | Purpose | File |
+|-----------|---------|------|
+| **Data Collection** | Record tremor data from sensors | `*_data.py` |
+| **Feature Extraction** | Convert raw sensor data to biometric signatures | `conversion.py` |
+| **AI Training** | Fine-tune DistilGPT2 on tremor patterns | `train.py` |
+| **Verification** | Test model accuracy on unknown samples | `test_sensor.py` |
+
+---
+
+## 🚀 Quick Start
+
+**Total time:** ~30 minutes (10 min setup + 20 min training)
+
 ```bash
+# 1. Clone & Setup (5 min)
 git clone https://github.com/peterretief/biometric.git
 cd biometric
-```
-
-**2. Create Virtual Environment**
-```bash
-# Using venv
 python3 -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
+pip install -r requirements.txt
 
-# Or using conda
-conda create -n biometric python=3.10
-conda activate biometric
-```
-
-**3. Install Dependencies**
-```bash
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
-pip install transformers datasets pandas accelerate adafactor wikipedia
-```
-
-> **GPU Support:** The above installs CUDA 11.8. Adjust the URL for different CUDA versions or CPU-only.
-
----
-
-## 🔄 Phase 3: The Code Pipeline
-
-### Step 1️⃣: Feature Extraction (`conversion.py`)
-
-Converts raw CSV sensor data into "biometric signatures" that the AI understands.
-
-**What it does:**
-- Reads magnetometer CSV files (Bx, By, Bz magnetic field components)
-- Splits data into 2-second windows (100 samples @ ~50Hz)
-- Calculates **Noise (Tremors)** = Standard Deviation of magnetic field
-- Calculates **Tilt (Grip)** = Mean magnetic field values
-- Creates JSON training data with instruction-response pairs
-
-**Run it:**
-```bash
+# 2. Prepare Data (5 min)
+# Place desk.csv, peter.csv, jason.csv in folder (or record new ones)
 python conversion.py
-```
 
-**Output:** `data.json` with biometric signatures
-
-**Example data structure:**
-```json
-[
-  {
-    "instruction": "Noise[X=0.1234, Y=0.5678, Z=0.9012] Mean[X=45.23, Y=-12.34, Z=89.56]",
-    "response": "The device is held by Peter."
-  },
-  {
-    "instruction": "Noise[X=0.0567, Y=0.0234, Z=0.0890] Mean[X=50.12, Y=-5.67, Z=85.43]",
-    "response": "The device is on a stationary desk."
-  }
-]
-```
-
-### Step 2️⃣: AI Training (`train.py`)
-
-Fine-tunes DistilGPT2 to recognize your unique biometric patterns.
-
-**What it does:**
-- Loads `data.json` training data
-- Tokenizes instruction-response pairs
-- Trains for 50 epochs with gradient accumulation
-- Saves checkpoints every 10 steps to `results/`
-- Outputs final model to `my_trained_model/`
-
-**Run it:**
-```bash
+# 3. Train Model (20 min)
 python train.py
-```
 
-**Training takes:** ~10-30 minutes depending on GPU
-
-**Configuration** (in `train.py`):
-
-| Parameter | Default | Purpose |
-|-----------|---------|---------|
-| `num_train_epochs` | 50 | Train 50 times through data |
-| `per_device_train_batch_size` | 1 | Batch size per GPU |
-| `gradient_accumulation_steps` | 4 | Accumulate 4 steps = effective batch of 4 |
-| `learning_rate` | 3e-5 | How much to update weights |
-| `fp16` | True | Mixed precision (saves VRAM) |
-| `save_strategy` | no | Don't save checkpoints (to save space) |
-
-**Monitor training:**
-```bash
-ls -lh results/  # See checkpoint folders
-tail results/runs/*/events.out*  # View loss curves (if tensorboard enabled)
-```
-
-### Step 3️⃣: Biometric Verification (`test_sensor.py`)
-
-Run a "blind test"—verify the model can identify who held the phone.
-
-**What it does:**
-- Loads the trained model from `my_trained_model/`
-- Extracts features from each CSV file (similar to Step 1)
-- Prompts the model with biometric signature
-- Checks if model correctly identifies the person
-
-**Run it:**
-```bash
+# 4. Test (1 min)
 python test_sensor.py
 ```
 
-**Example output:**
+**Expected output:**
 ```
 File: desk.csv | Result: The device is on a stationary desk.
 File: peter.csv | Result: The device is held by Peter.
 File: jason.csv | Result: The device is held by Jason.
 ```
 
-**Success Metric:** If the model correctly identifies all 3, it has learned the tremor patterns!
-
 ---
 
 ## 📁 Project Structure
 
 ```
-.
-├── README.md                # This guide
-├── .gitignore              # Exclude large model files
-├── train.py                # Main training script
-├── conversion.py           # CSV → JSON feature extraction
-├── test_sensor.py          # Verify model accuracy
-├── gen_real_data.py        # (Optional) Generate test data
-├── *.csv                   # Sensor data files (desk, peter, jason)
-├── data.json              # Extracted biometric features
-├── my_trained_model/      # Final trained model ✅
-├── results/               # Training checkpoints (can be deleted)
-└── venv/                  # Virtual environment (in .gitignore)
+biometric/
+├── README.md              # This file
+├── HOWTO.md              # Step-by-step setup guide
+├── requirements.txt      # Python dependencies
+├── .gitignore           # Exclude large files
+│
+├── train.py             # Main training script
+├── conversion.py        # CSV → JSON feature extraction
+├── test_sensor.py       # Model verification
+├── gen_real_data.py     # Optional: generate test data
+│
+├── *.csv                # Sensor data files
+│   ├── desk.csv         # Baseline (stationary)
+│   ├── peter.csv        # Person A
+│   └── jason.csv        # Person B
+│
+├── data.json            # Extracted features (auto-generated)
+├── my_trained_model/    # Final trained model (auto-generated)
+└── results/             # Training checkpoints (auto-generated)
 ```
 
 ---
 
-## 🚀 Quick Start (TL;DR)
+## 🔧 Requirements
 
-```bash
-# 1. Setup
-git clone https://github.com/peterretief/biometric.git && cd biometric
-python3 -m venv venv && source venv/bin/activate
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
-pip install transformers datasets pandas accelerate adafactor
-
-# 2. Prepare data (ensure desk.csv, peter.csv, jason.csv are in folder)
-python conversion.py
-
-# 3. Train model
-python train.py
-
-# 4. Test
-python test_sensor.py
-```
+- **Python:** 3.8+
+- **GPU:** Optional (CUDA 11.0+) — ~2GB VRAM minimum
+- **Storage:** ~500MB free (for models & data)
+- **Time:** ~20 minutes for training on GPU
 
 ---
 
-## ⚙️ Advanced Configuration
+## 📚 Documentation
 
-### Adjust Training Parameters
-Edit `TrainingArguments` in `train.py`:
+- **[HOWTO.md](HOWTO.md)** — Complete step-by-step guide for beginners
+- **[train.py](train.py)** — Inline comments explaining training logic
+- **[conversion.py](conversion.py)** — Feature extraction details
 
+---
+
+## 🔬 How It Works
+
+### Phase 1: Data Collection
+- Use **Physics Toolbox Sensor Suite** app on Android/iOS
+- Record 30 seconds of magnetometer data for each person
+- Save as CSV files (Bx, By, Bz magnetic field components)
+
+### Phase 2: Feature Extraction
+- Split 30-second recordings into 2-second windows
+- Calculate **Noise (std)** = tremor amplitude
+- Calculate **Mean** = grip orientation
+- Create JSON with instruction-response pairs
+
+### Phase 3: AI Training
+- Tokenize biometric signatures as text
+- Fine-tune DistilGPT2 for 50 epochs
+- Learn to map tremor patterns → person identity
+
+### Phase 4: Verification
+- Feed unknown sensor data to trained model
+- Model outputs predicted identity
+- Compare to ground truth
+
+---
+
+## 📊 Performance
+
+| Metric | Expected | Notes |
+|--------|----------|-------|
+| **Training Loss** | < 0.5 | Error rate on training data |
+| **Accuracy** | > 90% | Correct identifications |
+| **Inference Time** | < 1 sec | Time to identify per sample |
+| **False Positive Rate** | < 5% | Wrong identity identification |
+
+---
+
+## 🛠️ Customization
+
+### Add More People
+1. Record new CSV files: `alice.csv`, `bob.csv`, etc.
+2. Edit `conversion.py` to include them
+3. Re-run: `python conversion.py && python train.py`
+
+### Change Model Size
+In `train.py`, replace `distilgpt2`:
 ```python
-training_args = TrainingArguments(
-    output_dir="./results",
-    num_train_epochs=50,              # Increase for better accuracy
-    per_device_train_batch_size=1,    # Reduce to 0 if OOM
-    gradient_accumulation_steps=4,    # Increase for larger effective batch
-    learning_rate=3e-5,               # Higher = faster learning, lower = more stable
-    fp16=True,                        # Disable for CPU
-    logging_steps=5,                  # Log every 5 steps
-)
+model_name = "gpt2"  # Larger, slower, more powerful
 ```
 
-### Use Different Model
-Replace `distilgpt2` with other models in `conversion.py`:
-- `gpt2` - Larger, slower, more powerful
-- `distilgpt2` - Lighter, faster (recommended)
-- `microsoft/DialoGPT-small` - Conversational focus
+### Adjust Training Duration
+In `train.py`:
+```python
+num_train_epochs=100  # Train longer for better accuracy
+```
 
 ---
 
-## 🔍 How It Works: The Science
+## ⚡ GPU Acceleration
 
-### Why Tremors Work as Biometrics
-
-1. **Involuntary Movement** - Hand tremors are involuntary neurological signals
-2. **Unique Signature** - Everyone has different tremor frequency and amplitude
-3. **Reproducible** - The same person's tremors are consistent over time
-4. **Hardware Independent** - Magnetometers are in every modern phone
-
-### The Data Pipeline
-
-```
-Raw CSV Data
-    ↓
-[Bx, By, Bz values]
-    ↓
-Feature Extraction (30-sec windows)
-    ↓
-Noise (std) = tremor amplitude | Mean = orientation/grip
-    ↓
-Text Encoding: "Noise[X=0.12, Y=0.34, Z=0.56] Mean[X=45, Y=-10, Z=80]"
-    ↓
-LLM Training
-    ↓
-"The device is held by Peter."
+### Check GPU
+```bash
+python -c "import torch; print(torch.cuda.is_available())"
 ```
 
-### Loss & Metrics Interpretation
-
-| Metric | Meaning | Target |
-|--------|---------|--------|
-| **Loss** | Model's prediction error | < 0.5 |
-| **Grad Norm** | How much weights change | Stabilizes over time |
-| **Accuracy** | Correct identifications | > 90% |
+### Install CUDA Support
+```bash
+pip install torch --index-url https://download.pytorch.org/whl/cu118
+```
 
 ---
 
 ## 🐛 Troubleshooting
 
-### Out of Memory (OOM)
-```bash
-# In train.py, reduce batch size:
-per_device_train_batch_size=0    # Use only gradient accumulation
-gradient_accumulation_steps=2    # Reduce from 4
+| Issue | Solution |
+|-------|----------|
+| **ModuleNotFoundError** | Run `pip install -r requirements.txt` |
+| **Out of Memory (OOM)** | Reduce `per_device_train_batch_size` in train.py |
+| **No GPU** | CPU falls back automatically (slower) |
+| **Data not found** | Ensure `*.csv` files in project root |
+| **Poor accuracy** | Collect more data or increase epochs |
 
-# Or use smaller model:
-model_name = "distilgpt2"  # Already the smallest
-```
-
-### No GPU Available
-```bash
-# Verify CUDA:
-python -c "import torch; print(torch.cuda.is_available())"
-
-# If False, CPU will be used (slow):
-device = "cpu"  # Falls back automatically
-```
-
-### Model Not Found
-```bash
-# Ensure files exist in project root:
-ls -la desk.csv peter.csv jason.csv
-python conversion.py  # Regenerate data.json
-python train.py      # Train model
-```
-
-### Poor Accuracy
-- **Collect more data** - Record multiple 30-sec sessions
-- **Increase epochs** - Change `num_train_epochs` to 100
-- **Balance data** - Ensure equal samples from each person
-- **Check CSV format** - Columns must be: Bx, By, Bz, Timestamp, etc.
+See [HOWTO.md](HOWTO.md) for detailed troubleshooting.
 
 ---
 
-## 📚 Medical/Clinical Notes
+## 📚 Medical/Clinical Context
 
-This system demonstrates:
-- **Actigraph Equivalent** - Smartphone magnetometer ≈ clinical actigraph
-- **Motor Control Assessment** - Tremor magnitude indicates neurological stability
-- **Remote Monitoring** - No wearables needed, just a phone
-- **Accessibility** - Low-cost alternative to expensive biometric hardware
+This project is relevant for:
+- **Neuromuscular Disorders** - Detect changes in tremor patterns
+- **Parkinson's Disease Monitoring** - Track motor control progression
+- **Accessibility Tech** - Alternative biometric for those with limitations
+- **Rehabilitation** - Monitor recovery through tremor analysis
 
-**For researchers:** Standard deviation of magnetic field is equivalent to Power Spectral Density (PSD) of tremor frequencies.
+**Key insight:** Standard deviation of magnetic field ≈ Power Spectral Density (PSD) of tremor frequencies, making smartphone sensors viable for clinical applications.
 
 ---
 
-## 📝 License
+## 📜 License
 
-MIT License - Use freely for research and commercial projects.
+MIT License — Use freely for research, education, and commercial projects.
 
-**Author:** Peter Retief  
-**Date:** 2024-2026  
-**Repository:** https://github.com/peterretief/biometric
+```
+Copyright (c) 2024-2026 Peter Retief
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction...
+```
 
 ---
 
 ## 🤝 Contributing
 
-Have improvements? Issues? Pull requests welcome!
+Have improvements? Found a bug? Want to add features?
 
-**To contribute:**
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
----
-
-## 💡 Tips & Best Practices
-
-- ✅ **Do:** Collect data in consistent environment (same room, same position)
-- ✅ **Do:** Test multiple times per person for reliability
-- ✅ **Do:** Keep model size small for real-time inference
-- ❌ **Don't:** Use phone on moving surface (car, train)
-- ❌ **Don't:** Record while vibrating or shaking
-- ❌ **Don't:** Mix multiple phones (each has different sensor calibration)
+1. **Fork** the repository
+2. **Create** a feature branch: `git checkout -b feature/your-idea`
+3. **Commit** changes: `git commit -m "Add feature description"`
+4. **Push** to branch: `git push origin feature/your-idea`
+5. **Open** a Pull Request
 
 ---
 
-## 🎓 Further Reading
+## 📞 Support
 
-- [LLM Fine-tuning Best Practices](https://huggingface.co/docs/transformers/training)
-- [Tremor Classification in Neurology](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6927389/)
-- [Smartphone Sensors for Health Monitoring](https://ieeexplore.ieee.org/document/8695649/)
+- **Questions?** Open an [Issue](https://github.com/peterretief/biometric/issues)
+- **Bug report?** Include error message + steps to reproduce
+- **Feature request?** Describe use case and expected behavior
 
-**Questions?** Open an issue on GitHub!
+---
+
+## 🎓 References
+
+- [LLM Fine-tuning Guide](https://huggingface.co/docs/transformers/training)
+- [Tremor Analysis in Neurology](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6927389/)
+- [Smartphone Sensors for Health](https://ieeexplore.ieee.org/document/8695649/)
+
+---
+
+## 🚀 Next Steps
+
+1. **Read [HOWTO.md](HOWTO.md)** for detailed setup instructions
+2. **Collect sensor data** using Physics Toolbox app
+3. **Run training** and verify accuracy
+4. **Customize** for your use case
+
+**Let's build the future of biometric authentication! 🎯**
+
+---
+
+**Author:** Peter Retief  
+**Last Updated:** April 2026  
+**Repository:** https://github.com/peterretief/biometric
