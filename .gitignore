@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ML Model Files (Large - will be regenerated)
+results/
+my_trained_model/
+
+# Cache & Temporary
+torch/
+temp/
+*.cache
+.cache/
+
+# Sensitive Files
+hf_key
+.env
+*.key
+secrets.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Keep CSV and JSON data files
+!*.csv
+!*.json

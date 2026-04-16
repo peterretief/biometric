@@ -1,0 +1,314 @@
+[
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2211, Y=0.7048, Z=0.5724] Mean[X=-15.27, Y=-1.96, Z=30.36]",
+    "response": "The device is on a stationary desk."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2175, Y=0.5566, Z=0.5024] Mean[X=-15.32, Y=-2.04, Z=30.56]",
+    "response": "The device is on a stationary desk."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2513, Y=0.5815, Z=0.5503] Mean[X=-15.26, Y=-1.98, Z=30.49]",
+    "response": "The device is on a stationary desk."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2559, Y=0.6592, Z=0.5941] Mean[X=-15.28, Y=-2.07, Z=31.19]",
+    "response": "The device is on a stationary desk."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2645, Y=0.7452, Z=0.616] Mean[X=-15.19, Y=-2.19, Z=31.28]",
+    "response": "The device is on a stationary desk."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2414, Y=0.5894, Z=0.5333] Mean[X=-15.18, Y=-2.1, Z=31.21]",
+    "response": "The device is on a stationary desk."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2595, Y=0.762, Z=0.5364] Mean[X=-15.26, Y=-2.03, Z=31.48]",
+    "response": "The device is on a stationary desk."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2111, Y=0.5369, Z=0.533] Mean[X=-15.26, Y=-1.95, Z=31.46]",
+    "response": "The device is on a stationary desk."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2611, Y=0.6155, Z=0.5416] Mean[X=-15.29, Y=-1.99, Z=31.6]",
+    "response": "The device is on a stationary desk."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2479, Y=0.5679, Z=0.4795] Mean[X=-15.28, Y=-1.95, Z=31.62]",
+    "response": "The device is on a stationary desk."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2366, Y=0.5978, Z=0.5149] Mean[X=-15.26, Y=-2.1, Z=31.32]",
+    "response": "The device is on a stationary desk."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2046, Y=0.4454, Z=0.5988] Mean[X=-15.26, Y=-1.89, Z=31.41]",
+    "response": "The device is on a stationary desk."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2406, Y=0.5547, Z=0.5768] Mean[X=-15.24, Y=-2.07, Z=31.74]",
+    "response": "The device is on a stationary desk."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2332, Y=0.5304, Z=0.5567] Mean[X=-15.2, Y=-2.21, Z=31.12]",
+    "response": "The device is on a stationary desk."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.1836, Y=0.4386, Z=0.5048] Mean[X=-15.23, Y=-1.99, Z=30.95]",
+    "response": "The device is on a stationary desk."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2343, Y=0.61, Z=0.5737] Mean[X=-15.22, Y=-2.21, Z=30.99]",
+    "response": "The device is on a stationary desk."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2276, Y=0.7251, Z=0.5662] Mean[X=-15.22, Y=-2.27, Z=31.02]",
+    "response": "The device is on a stationary desk."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2454, Y=0.5966, Z=0.5566] Mean[X=-15.3, Y=-1.98, Z=30.78]",
+    "response": "The device is on a stationary desk."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2418, Y=0.5031, Z=0.5362] Mean[X=-15.45, Y=-1.85, Z=30.56]",
+    "response": "The device is on a stationary desk."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2727, Y=0.6615, Z=0.5393] Mean[X=-15.43, Y=-1.82, Z=30.4]",
+    "response": "The device is on a stationary desk."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2321, Y=0.4251, Z=0.4867] Mean[X=-15.32, Y=-1.8, Z=30.95]",
+    "response": "The device is on a stationary desk."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2343, Y=0.6989, Z=0.5181] Mean[X=-15.29, Y=-1.96, Z=31.17]",
+    "response": "The device is on a stationary desk."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2183, Y=0.496, Z=0.5393] Mean[X=-15.28, Y=-2.09, Z=31.13]",
+    "response": "The device is on a stationary desk."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2484, Y=0.6693, Z=0.5768] Mean[X=-14.86, Y=23.8, Z=16.32]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2797, Y=0.8535, Z=1.8165] Mean[X=-14.98, Y=23.13, Z=18.06]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2691, Y=0.6038, Z=0.5452] Mean[X=-14.64, Y=21.99, Z=20.54]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2875, Y=0.6143, Z=0.5717] Mean[X=-15.18, Y=22.05, Z=20.71]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2379, Y=0.6198, Z=0.5296] Mean[X=-15.36, Y=22.04, Z=19.88]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.23, Y=0.5298, Z=0.4934] Mean[X=-15.36, Y=22.14, Z=19.88]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2213, Y=0.6145, Z=0.4735] Mean[X=-15.4, Y=22.11, Z=20.21]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2487, Y=0.5887, Z=0.5323] Mean[X=-15.37, Y=21.55, Z=20.13]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2631, Y=0.6161, Z=0.4316] Mean[X=-15.49, Y=21.56, Z=20.27]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2691, Y=0.523, Z=0.5519] Mean[X=-15.46, Y=21.68, Z=20.0]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.1945, Y=0.473, Z=0.5728] Mean[X=-15.47, Y=21.55, Z=20.24]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2379, Y=0.6147, Z=0.5385] Mean[X=-15.57, Y=21.46, Z=20.14]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2181, Y=0.4819, Z=0.5575] Mean[X=-15.72, Y=21.88, Z=20.37]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2167, Y=0.6467, Z=0.5872] Mean[X=-15.64, Y=21.6, Z=20.36]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2054, Y=0.5775, Z=0.4785] Mean[X=-15.61, Y=21.55, Z=20.64]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.257, Y=0.5974, Z=0.5742] Mean[X=-15.63, Y=21.47, Z=20.52]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2397, Y=0.5687, Z=0.477] Mean[X=-15.76, Y=21.28, Z=20.53]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2474, Y=0.5247, Z=0.473] Mean[X=-15.72, Y=21.3, Z=20.6]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.64, Y=0.7711, Z=1.2653] Mean[X=-14.41, Y=20.35, Z=23.27]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2714, Y=0.8459, Z=0.6024] Mean[X=-14.14, Y=20.14, Z=23.47]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2672, Y=0.5811, Z=0.5565] Mean[X=-14.79, Y=20.86, Z=22.29]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2165, Y=0.532, Z=0.6107] Mean[X=-14.93, Y=20.77, Z=22.25]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2455, Y=0.569, Z=0.5291] Mean[X=-14.87, Y=20.72, Z=22.55]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2265, Y=0.4583, Z=0.507] Mean[X=-14.87, Y=20.77, Z=23.01]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2778, Y=0.5068, Z=0.48] Mean[X=-15.02, Y=20.77, Z=22.16]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2261, Y=0.6382, Z=0.6188] Mean[X=-15.14, Y=20.85, Z=22.37]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2243, Y=0.4683, Z=0.5299] Mean[X=-15.3, Y=20.84, Z=22.08]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2739, Y=0.6367, Z=0.6461] Mean[X=-15.17, Y=20.41, Z=23.0]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2788, Y=0.6461, Z=0.6319] Mean[X=-15.28, Y=20.02, Z=22.73]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.216, Y=0.4782, Z=0.4973] Mean[X=-15.42, Y=20.49, Z=22.52]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2252, Y=0.4851, Z=0.4341] Mean[X=-15.53, Y=20.52, Z=22.76]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2911, Y=0.488, Z=0.5892] Mean[X=-15.87, Y=20.39, Z=22.2]",
+    "response": "The device is being held by Peter."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.5098, Y=0.5594, Z=0.5596] Mean[X=2.76, Y=11.86, Z=32.37]",
+    "response": "The device is being held by Jason."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=1.329, Y=0.5973, Z=0.7996] Mean[X=4.19, Y=11.32, Z=32.68]",
+    "response": "The device is being held by Jason."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2653, Y=0.6616, Z=0.5259] Mean[X=2.41, Y=10.5, Z=33.85]",
+    "response": "The device is being held by Jason."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2547, Y=0.5785, Z=0.5517] Mean[X=2.62, Y=10.7, Z=33.61]",
+    "response": "The device is being held by Jason."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2396, Y=0.6412, Z=0.5112] Mean[X=2.77, Y=10.85, Z=33.12]",
+    "response": "The device is being held by Jason."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2244, Y=0.5408, Z=0.5132] Mean[X=2.82, Y=10.97, Z=33.1]",
+    "response": "The device is being held by Jason."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2443, Y=0.5653, Z=0.5334] Mean[X=2.86, Y=11.01, Z=33.07]",
+    "response": "The device is being held by Jason."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.247, Y=0.6199, Z=0.4606] Mean[X=2.83, Y=10.96, Z=32.92]",
+    "response": "The device is being held by Jason."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2197, Y=0.5617, Z=0.4869] Mean[X=2.64, Y=11.18, Z=33.12]",
+    "response": "The device is being held by Jason."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2333, Y=0.5769, Z=0.5921] Mean[X=2.69, Y=10.87, Z=33.76]",
+    "response": "The device is being held by Jason."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2834, Y=0.7569, Z=0.5779] Mean[X=2.7, Y=10.75, Z=33.47]",
+    "response": "The device is being held by Jason."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2609, Y=0.657, Z=0.5434] Mean[X=2.61, Y=10.9, Z=32.93]",
+    "response": "The device is being held by Jason."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2266, Y=0.5418, Z=0.4558] Mean[X=2.69, Y=10.77, Z=32.47]",
+    "response": "The device is being held by Jason."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.237, Y=0.5755, Z=0.5635] Mean[X=2.72, Y=10.83, Z=32.83]",
+    "response": "The device is being held by Jason."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2597, Y=0.5578, Z=0.4662] Mean[X=2.66, Y=10.79, Z=32.6]",
+    "response": "The device is being held by Jason."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2553, Y=0.6407, Z=0.5421] Mean[X=2.63, Y=10.68, Z=32.75]",
+    "response": "The device is being held by Jason."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2073, Y=0.5163, Z=0.4653] Mean[X=2.63, Y=10.8, Z=33.09]",
+    "response": "The device is being held by Jason."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2381, Y=0.6292, Z=0.6027] Mean[X=2.67, Y=10.77, Z=32.22]",
+    "response": "The device is being held by Jason."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.23, Y=0.6239, Z=0.5096] Mean[X=2.71, Y=10.67, Z=32.39]",
+    "response": "The device is being held by Jason."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2246, Y=0.6951, Z=0.4699] Mean[X=2.68, Y=10.7, Z=32.54]",
+    "response": "The device is being held by Jason."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2346, Y=0.7129, Z=0.4941] Mean[X=2.7, Y=10.45, Z=32.28]",
+    "response": "The device is being held by Jason."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2208, Y=0.5308, Z=0.4727] Mean[X=2.79, Y=10.57, Z=32.23]",
+    "response": "The device is being held by Jason."
+  },
+  {
+    "instruction": "Sensor Profile: Noise[X=0.2675, Y=0.738, Z=0.5033] Mean[X=2.83, Y=10.3, Z=32.41]",
+    "response": "The device is being held by Jason."
+  }
+]

@@ -1,0 +1,11 @@
+import json
+
+data = [
+    {"instruction": "What is Python?", "response": "A high-level programming language."},
+    {"instruction": "What is a GPU?", "response": "A Graphics Processing Unit used for parallel tasks."},
+    {"instruction": "Is the 1050 good?", "response": "It's a great starter card for small models!"}
+]
+
+with open("data.json", "w") as f:
+    json.dump(data, f)
+
